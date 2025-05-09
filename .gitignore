@@ -1,0 +1,38 @@
+# PlatformIO
+.vscode/
+.pio/
+*.pio/
+*.bin
+*.elf
+*.map
+*.d
+*.lst
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# MicroPython
+*.mpy
+*.pyc
+
+# Build files
+build/
+lib/
+
+# General
+.env
+*.env
+*.local
+*.log
+
+# IDE/Editor files
+.idea/
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
