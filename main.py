@@ -31,7 +31,7 @@ UTC_OFFSET = 2 * 3600  # UTC+2 (Stockholm)
 
 def get_timestamp():
     t = time.localtime(time.time() + UTC_OFFSET)
-    return "{:04d}-{:02d}-{:02d} {:02d}:{:02d}:{:02d}".format(*t[:6])
+    return "{:04d}-{:02d}-{:02d}T{:02d}:{:02d}:{:02d}Z".format(*t[:6])
 
 # ───── MQTT Setup ─────
 mqtt = MQTTClient(MQTT_CLIENT_ID, MQTT_BROKER_IP, MQTT_PORT)
