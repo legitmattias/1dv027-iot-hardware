@@ -1,6 +1,6 @@
 from config import WIFI_SSID, WIFI_PASSWORD, MQTT_BROKER_IP, MQTT_TOPIC, MQTT_CLIENT_ID, MQTT_PORT
 import time
-import json
+import ujson
 import os
 import ntptime
 import network
@@ -55,7 +55,7 @@ baseline_saved = False
 if baseline_file in os.listdir():
     try:
         with open(baseline_file, "r") as f:
-            data = json.load(f)
+            data = ujson.load(f)
             sgp.set_iaq_baseline(data["eco2"], data["tvoc"])
             print("Baseline restored.")
             baseline_saved = True
@@ -94,7 +94,7 @@ while True:
 
     # MQTT publish
     try:
-        payload = json.dumps({
+        payload = ujson.dumps({
             "timestamp": timestamp,
             "temp": temp,
             "humidity": hum,
@@ -111,7 +111,7 @@ while True:
         try:
             eco2_base, tvoc_base = sgp.get_iaq_baseline()
             with open(baseline_file, "w") as f:
-                json.dump({"eco2": eco2_base, "tvoc": tvoc_base}, f)
+                ujson.dump({"eco2": eco2_base, "tvoc": tvoc_base}, f)
             print(timestamp, "Baseline saved to flash.")
             baseline_saved = True
         except Exception as e:
