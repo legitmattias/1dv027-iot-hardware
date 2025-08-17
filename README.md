@@ -1,33 +1,57 @@
-# IoT Hardware
+# IoT Sensor Platform
 
-This repository contains the code for the hardware portion of the IoT project, specifically for sensor data collection using a **Pico 2 WH** with **DHT-22** and **SGP30** sensors. It is part of the **Internet of Things** module of the **1DV027 The Web as an Application Platform** course at **Linnaeus University (LNU)**, focusing on building and managing IoT systems for data collection, storage, and visualization.
+MicroPython-based sensor platform using **Raspberry Pi Pico 2 WH** for environmental monitoring with real-time data publishing to MQTT infrastructure.
 
-## Components
+## Overview
 
-- **Pico 2 WH**: The main microcontroller running the sensor code.
-- **DHT-22**: A temperature and humidity sensor.
-- **SGP30**: A TVOC (Total Volatile Organic Compounds) sensor (coming soon).
+Custom IoT edge device that collects temperature, humidity, and air quality data with intelligent error handling, time synchronization, and sensor calibration. Designed for 24/7 operation with automatic recovery and baseline management.
 
-## Requirements
+## Hardware Platform
 
-- **PlatformIO**: The recommended IDE for managing libraries and uploading code to the Pico 2 WH.
-- **MicroPython**: For programming the Pico 2 WH.
+- **Pico 2 WH**: WiFi-enabled microcontroller with MicroPython v1.25.0
+- **DHT-21**: Precision temperature and humidity sensor
+- **SGP30**: TVOC and eCO2 air quality sensor with baseline calibration
+- **Status LED**: Visual error indication and system health monitoring
 
-## Setup
+## Key Features
 
-1. Clone this repository:
-   `git clone https://gitlab.com/mu222cu/iot-hardware.git
-`
-2. Open the project in VS Code with PlatformIO extension.
+- **Intelligent Sensor Management**: Automatic SGP30 baseline save/restore after 12-hour warm-up
+- **Network Resilience**: WiFi reconnection handling with NTP time synchronization
+- **Error Recovery**: Comprehensive exception handling with LED status indication
+- **Real-time Publishing**: 2-second interval data transmission via MQTT
+- **Structured Data**: JSON message format with UTC+2 timestamps
 
-3. Install necessary libraries for **DHT-22** and **SGP30**.
+## Quick Start
 
-4. Upload code to the **Pico 2 WH**.
+```bash
+# Copy configuration template
+cp config_template.py config.py
 
-## Usage
+# Edit config.py with your WiFi and MQTT settings
+# Upload to Pico 2 WH via IDE or ampy
+```
 
-The Pico 2 WH will collect data from the connected sensors and publish the data to an MQTT broker for further processing.
+## Data Output
+```json
+{
+  "timestamp": "2025-01-17T10:30:00Z",
+  "temp": 22.5,
+  "humidity": 45.2,
+  "eco2": 400,
+  "tvoc": 10
+}
+```
 
-## License
+## Documentation
 
-MIT License
+📁 **`deliverables/`** - Detailed hardware documentation:
+- `hardware-setup.md` - Complete setup guide, pin configuration, and technical specifications
+
+## Infrastructure Integration
+
+Connects to the broader IoT pipeline:
+- **MQTT Broker**: Publishes to Mosquitto on Synology NAS
+- **Data Processing**: Consumed by Telegraf → InfluxDB → Grafana visualization
+- **Repository**: **iot-dev** contains the complete TIG stack infrastructure
+
+*Part of the 1DV027 Web as Application Platform course at Linnaeus University*
